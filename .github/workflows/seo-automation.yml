@@ -1,19 +1,27 @@
-name: SEO Master Engine Hourly
+name: SEO Master Engine Daily
 
 on:
   schedule:
-    - cron: '0 * * * *'   # Runs every hour
-  workflow_dispatch:        # Allows manual run
+    # Runs every day at 7:00 AM IST (01:30 UTC)
+    - cron: '30 1 * * *'
+  workflow_dispatch: # allows manual run from GitHub UI
 
 jobs:
-  run-engine:
+  run-seo-engine-and-report:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Trigger SEO Engine
+      - name: Run SEO Master Engine (FULL mode)
         run: |
-          curl -X POST "https://liqukieaylqbkleitmde.supabase.co/functions/v1/seo-master-engine" \
+          curl -X POST "https://qcecbtqyxnxlmyhuzsfa.supabase.co/functions/v1/seo-master-engine" \
             -H "Content-Type: application/json" \
             -H "apikey: ${{ secrets.SUPABASE_ANON_KEY }}" \
             -H "Authorization: Bearer ${{ secrets.SUPABASE_ANON_KEY }}" \
-            -d '{"mode":"full"}'
+            -d '{"mode": "full"}'
+
+      - name: Send Daily SEO Email Report
+        run: |
+          curl -X POST "https://qcecbtqyxnxlmyhuzsfa.supabase.co/functions/v1/seo-daily-report" \
+            -H "Content-Type: application/json" \
+            -H "apikey: ${{ secrets.SUPABASE_ANON_KEY }}" \
+            -H "Authorization: Bearer ${{ secrets.SUPABASE_ANON_KEY }}"
+

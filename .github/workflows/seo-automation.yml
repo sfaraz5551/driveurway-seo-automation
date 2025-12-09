@@ -1,0 +1,19 @@
+name: SEO Master Engine Hourly
+
+on:
+  schedule:
+    - cron: '0 * * * *'   # Runs every hour
+  workflow_dispatch:        # Allows manual run
+
+jobs:
+  run-engine:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Trigger SEO Engine
+        run: |
+          curl -X POST "https://liqukieaylqbkleitmde.supabase.co/functions/v1/seo-master-engine" \
+            -H "Content-Type: application/json" \
+            -H "apikey: ${{ secrets.SUPABASE_ANON_KEY }}" \
+            -H "Authorization: Bearer ${{ secrets.SUPABASE_ANON_KEY }}" \
+            -d '{"mode":"full"}'
